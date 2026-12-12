@@ -3,7 +3,8 @@ usage: python 11_summarize_genesets.py <project_root>"""
 import os, sys, pandas as pd
 root = sys.argv[1]; T = os.path.join(root, "commsmed", "tables")
 g = pd.read_csv(os.path.join(T, "R3_gsea_prerank_face_stratified.tsv.gz"), sep="\t")
-g = pd.concat([g[g.collection != "external"], pd.read_csv(os.path.join(T, "R3_gsea_prerank_face_stratified_external.tsv.gz"), sep="\t")])
+ext = os.path.join(T, "R3_gsea_prerank_face_stratified_external.tsv.gz")
+if os.path.exists(ext): g = pd.concat([g[g.collection != "external"], pd.read_csv(ext, sep="\t")])
 c = pd.read_csv(os.path.join(T, "R3_camera_face_stratified.tsv"), sep="\t")
 m = g.merge(c[["face", "domain", "model", "collection", "gene_set", "PValue", "FDR"]].rename(columns={"PValue": "camP", "FDR": "camFDR"}),
             on=["face", "domain", "model", "collection", "gene_set"], how="left")
