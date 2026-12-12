@@ -6,7 +6,6 @@ Run every script from the project root, in this order:
 
 | Script | Step |
 |---|---|
-| `12_prepare_clinical.py` | per-pregnancy clinical variables (gestational age at birth, Table 1 fields) from the clinical spreadsheet |
 | `01_reviewer3_reanalysis.R` | participant table, RNA quality, Y-linked tissue check, face-stratified limma-voom (all models), π0, camera |
 | `02_sensitivity_RN01.R` | models without RN01 |
 | `03_rin_gene_pcs.R` | RNA-degradation axis (RIN-PC1) and models adjusted for it |
@@ -18,7 +17,6 @@ Run every script from the project root, in this order:
 | `08_figure3_genesets.R` | Figure 5: main gene sets across comparisons and sensitivity models |
 | `15_build_supplementary_figures.py` | Supplementary Figures document |
 | `10_build_supplementary_tables.py`, `11_summarize_genesets.py` | supplementary workbook and gene-set summary |
-| `09_build_manuscript_docx.py` | builds the manuscript from `commsmed/manuscript/*.md` (manuscript text not distributed) |
 
 R scripts: `Rscript commsmed/scripts/<script>.R`. Python scripts take the project root as first argument. Results go to `commsmed/tables/` and `commsmed/figures/`.
 
