@@ -1,6 +1,6 @@
 # Communications Medicine version
 
-Scripts for the Communications Medicine submission (face-stratified models). Each placental face is analysed separately with limma-voom (15 biopsies per model), comparing developmental delay (DD; mean Bayley-III composite score < 90) with typical development in the cognitive, language and motor domains. Covariates are offspring sex, standardized maternal age and standardized gestational age at birth. Pathways are tested with pre-ranked GSEA (gseapy, same settings as the round-4 scripts in `R/`) and with limma's camera. Sensitivity models add an RNA-degradation axis (RIN-PC1) or age at assessment, use continuous scores, exclude RN01 or RN16, or drop gestational age.
+Scripts for the Communications Medicine submission (face-stratified models). Each placental face is analysed separately with limma-voom (15 biopsies per model), comparing developmental delay (DD; mean Bayley-III composite score < 90) with typical development in the cognitive, language and motor domains. Covariates are offspring sex, standardized maternal age and standardized gestational age at birth. Pathways are tested with pre-ranked GSEA (gseapy, same settings as the round-4 scripts in `R/`) and with limma's camera. Sensitivity models add an RNA-degradation axis (RIN-PC1) or age at assessment, use continuous scores, exclude RN01, or drop gestational age.
 
 Run every script from the project root, in this order:
 
@@ -8,7 +8,7 @@ Run every script from the project root, in this order:
 |---|---|
 | `12_prepare_clinical.py` | per-pregnancy clinical variables (gestational age at birth, Table 1 fields) from the clinical spreadsheet |
 | `01_reviewer3_reanalysis.R` | participant table, RNA quality, Y-linked tissue check, face-stratified limma-voom (all models), π0, camera |
-| `02_sensitivity_RN01_RN16.R` | models without RN01 or RN16 |
+| `02_sensitivity_RN01.R` | models without RN01 |
 | `03_rin_gene_pcs.R` | RNA-degradation axis (RIN-PC1) and models adjusted for it |
 | `04_face_stratified_rankings.R` | moderated-t rankings for GSEA, camera on all collections, gene-level counts |
 | `05_gsea_prerank.py` | pre-ranked GSEA (`python commsmed/scripts/05_gsea_prerank.py "$PWD"`; about 15 min) |
