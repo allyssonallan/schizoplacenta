@@ -16,6 +16,7 @@ suppressPackageStartupMessages({ library(data.table); library(limma); library(ed
 set.seed(20261211)
 ROOT <- getwd()
 OUT  <- file.path(ROOT, "commsmed"); TAB <- file.path(OUT, "tables"); dir.create(TAB, recursive = TRUE, showWarnings = FALSE)
+for (d in c(file.path(OUT, "manuscript"), file.path(OUT, "figures"))) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 wt <- function(x, f) fwrite(as.data.table(x), file.path(TAB, f), sep = "\t", na = "NA")
 DOM <- c(cog = "Cognitive", lang = "Language", mot = "Motor")
 
