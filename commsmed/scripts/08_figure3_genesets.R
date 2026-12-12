@@ -29,6 +29,6 @@ p <- ggplot(d, aes(contrast, set, fill = NES)) + geom_tile(colour = "white") +
   theme_minimal(base_size = 8.5) + theme(panel.grid = element_blank(), strip.text = element_text(face = "bold"),
                                          axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
 if (nrow(d[cam_FDR < 0.05])) p <- p + geom_tile(data = d[cam_FDR < 0.05], colour = "black", linewidth = 0.6, fill = NA)
-ggsave(file.path(FIG, "Fig3_geneset_patterns.png"), p, width = 180, height = 85, units = "mm", dpi = 300)
-ggsave(file.path(FIG, "Fig3_geneset_patterns.pdf"), p, width = 180, height = 85, units = "mm")
+ggsave(file.path(FIG, "Fig5_geneset_patterns.png"), p, width = 180, height = 85, units = "mm", dpi = 300)
+ggsave(file.path(FIG, "Fig5_geneset_patterns.pdf"), p, width = 180, height = 85, units = "mm")
 fwrite(d[order(model, set, contrast)], file.path(TAB, "R3_fig3_values.tsv"), sep = "\t")

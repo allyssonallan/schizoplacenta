@@ -25,5 +25,5 @@ p2 <- ggplot(rk, aes(P)) + geom_histogram(breaks = seq(0, 1, 0.05), fill = "grey
   geom_hline(data = lab, aes(yintercept = n / 20), linetype = 2, colour = "#d7191c") +
   geom_text(data = lab, aes(x = 0.5, y = Inf, label = lab), vjust = 1.5, size = 2.8) +
   facet_grid(face ~ domain) + labs(x = "Unadjusted P value (DD vs TD)", y = "Genes") + th
-ggsave(file.path(FIG, "Fig2_gene_level_P_distributions.png"), p2, width = 180, height = 100, units = "mm", dpi = 300)
-ggsave(file.path(FIG, "Fig2_gene_level_P_distributions.pdf"), p2, width = 180, height = 100, units = "mm")
+ggsave(file.path(FIG, "SuppFig1_gene_level_P_distributions.png"), p2, width = 180, height = 100, units = "mm", dpi = 300)
+ggsave(file.path(FIG, "SuppFig1_gene_level_P_distributions.pdf"), p2, width = 180, height = 100, units = "mm")

@@ -13,7 +13,10 @@ Run every script from the project root, in this order:
 | `04_face_stratified_rankings.R` | moderated-t rankings for GSEA, camera on all collections, gene-level counts |
 | `05_gsea_prerank.py` | pre-ranked GSEA (`python commsmed/scripts/05_gsea_prerank.py "$PWD"`; about 15 min) |
 | `06_table1_by_group.R`, `13_table1_full.py` | Table 1 and between-group P values |
-| `07_figures_1_2.R`, `08_figure3_genesets.R` | Figures 1–3 |
+| `07_figures_1_2.R` | Figure 1 (Bayley-III timing) and Supplementary Figure 1 (gene-level P-value distributions) |
+| `14_figures_per_domain.R` | Figures 2–4, one per domain: PCA, volcano plots for both faces, GSEA of selected sets |
+| `08_figure3_genesets.R` | Figure 5: main gene sets across comparisons and sensitivity models |
+| `15_build_supplementary_figures.py` | Supplementary Figures document |
 | `10_build_supplementary_tables.py`, `11_summarize_genesets.py` | supplementary workbook and gene-set summary |
 | `09_build_manuscript_docx.py` | builds the manuscript from `commsmed/manuscript/*.md` (manuscript text not distributed) |
 
@@ -35,4 +38,4 @@ Not distributed (participant data or large files), placed in the project root un
 * `Homo_sapiens.GRCh38.cdna.all.fa.gz` (Ensembl) and `c2.cp.v7.1.symbols.gmt` (MSigDB v7.1).
 * The clinical spreadsheet read by script 12, which writes `commsmed/data/participant_clinical*.tsv` (read by scripts 01, 02, 04 and 13). Spelling differences between the spreadsheet's initials and the sequencing folder names go in a local `commsmed/data/initials_aliases.tsv` (columns `spreadsheet`, `sequencing`).
 
-Requirements: R with data.table, edgeR, limma and ggplot2; Python with gseapy, pandas, statsmodels, scipy, openpyxl and python-docx.
+Requirements: R with data.table, edgeR, limma, ggplot2, ggrepel and patchwork; Python with gseapy, pandas, statsmodels, scipy, openpyxl and python-docx.
