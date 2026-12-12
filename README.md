@@ -23,6 +23,7 @@ Placental transcriptome (bulk RNA-seq, maternal-facing and fetal-facing biopsies
 │   └── 05_figure1_sex.R               Figure 1 (sex-biased expression, adjusted sex model)
 ├── run_all.R                 entry point (see Usage)
 ├── 1_Sex.R                   sex-differential expression and Figure 1 (first submission; the covariate-adjusted re-fit is in R/01)
+├── commsmed/                 Communications Medicine version: face-stratified models with gestational age (see commsmed/README.md)
 ├── legacy/                   first-submission outcome scripts, superseded (kept for provenance, see legacy/README.md)
 ├── renv.lock                 package versions
 └── results_revision/         created by run_all.R (tables/, figures/, rds/); not tracked
