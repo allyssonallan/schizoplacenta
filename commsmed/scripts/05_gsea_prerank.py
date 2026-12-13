@@ -12,13 +12,18 @@ ext = pd.read_csv(os.path.join(root, "commsmed", "data", "external_gene_sets_R5.
 coll = {"C2CP": gmt(os.path.join(root, "c2.cp.v7.1.symbols.gmt")),
         "external": ext.groupby("gene_set")["gene"].apply(list).to_dict(),
         "celltype": gmt(os.path.join(r4, "placenta_celltype_markers_GSE171381.gmt"))}
-only = sys.argv[2].split(",") if len(sys.argv) > 2 else list(coll)  # optional subset of collections
+c7f = os.path.join(root, "msigdb_C7.tsv")  # MSigDB C7 immunologic signatures (msigdbr export); primary model only, as in R5
+if os.path.exists(c7f): coll["C7"] = pd.read_csv(c7f, sep="\t").groupby("gs_name")["gene_symbol"].apply(list).to_dict()
+elif len(sys.argv) > 2 and "C7" in sys.argv[2].split(","):
+    raise SystemExit(f"C7 was requested but {c7f} is missing; provide an msigdbr export with gs_name and gene_symbol columns.")
+only = sys.argv[2].split(",") if len(sys.argv) > 2 else [k for k in coll if k != "C7"]  # optional subset of collections
 coll = {k: v for k, v in coll.items() if k in only}
 rk = pd.read_csv(os.path.join(tab, "R3_face_stratified_rankings.tsv.gz"), sep="\t")
 out = []
 for (face, dom, mod), g in rk.groupby(["face", "domain", "model"]):
     rnk = g[["gene", "t"]].dropna().sort_values("t", ascending=False).drop_duplicates("gene")
     for cn, sets in coll.items():
+        if cn == "C7" and mod != "base": continue
         names = list(sets); res = []
         for i in range(0, len(names), 400):  # chunks of 400 sets, as in R4/R5
             ch = {k: sets[k] for k in names[i:i + 400]}
