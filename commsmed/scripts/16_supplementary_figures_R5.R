@@ -30,9 +30,9 @@ lolli_gsea <- function(ce, fn, title, n = 15, w = 9, h = 10.2) {
   ce <- rbind(ce[NES > 0, head(.SD, n), by = contrast], ce[NES < 0, head(.SD, n), by = contrast])
   ce[, label := clean(gene_set)]; ce[, sig := ifelse(FDR < 0.05, "FDR < 0.05", "FDR >= 0.05")]
   ce[, contrast := factor(ifelse(contrast == "fetal", "Fetal-facing DD vs TD", "Maternal-facing DD vs TD"), levels = c("Fetal-facing DD vs TD", "Maternal-facing DD vs TD"))]
-  ce[, key := paste(contrast, label)]
+  ce[, key := paste(contrast, gene_set)]
   p <- ggplot(ce, aes(NES, reorder(key, NES))) + geom_segment(aes(x = 0, xend = NES, yend = reorder(key, NES), colour = Direction)) + geom_point(aes(size = NGenes, colour = Direction, alpha = sig)) +
-    facet_wrap(~contrast, scales = "free_y", ncol = 1) + scale_y_discrete(labels = function(x) sub("^[^ ]+-facing DD vs TD ", "", x)) +
+    facet_wrap(~contrast, scales = "free_y", ncol = 1) + scale_y_discrete(labels = function(x) clean(sub("^[^ ]+-facing DD vs TD ", "", x))) +
     scale_colour_manual(values = c(Up = "#C43C39", Down = "#2C7FB8"), name = "Direction in DD") + scale_alpha_manual(values = c(`FDR < 0.05` = 1, `FDR >= 0.05` = 0.35), name = NULL) + scale_size_continuous(range = c(1.5, 5), name = "Genes in set") +
     geom_vline(xintercept = 0, colour = "grey60") + labs(x = XL, y = NULL, title = title) + theme_pub(11) + theme(axis.text.y = element_text(size = 9), legend.position = "bottom", legend.box = "vertical", legend.spacing.y = unit(0, "mm"), legend.margin = margin(0, 0, 0, 0), plot.title.position = "plot")
   sv(p, fn, w, h)
